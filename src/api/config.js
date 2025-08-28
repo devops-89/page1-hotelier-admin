@@ -21,6 +21,7 @@ userSecuredApi.interceptors.request.use((config) => {
 
 securedApi.interceptors.request.use((config) => {
   const token = localStorage.getItem("access_token");
+  
   config.headers.accessToken = token;
   return config;
 });

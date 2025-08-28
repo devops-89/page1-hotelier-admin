@@ -17,6 +17,10 @@ import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import HomeWorkIcon from '@mui/icons-material/HomeWork';
 import DomainAddIcon from '@mui/icons-material/DomainAdd';
+import MeetingRoomIcon from '@mui/icons-material/MeetingRoom';
+import InventoryIcon from '@mui/icons-material/Inventory';
+import ListAltIcon from '@mui/icons-material/ListAlt';
+import UpdateIcon from '@mui/icons-material/Update';
 import { useTheme, useMediaQuery } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
@@ -27,45 +31,13 @@ const Sidebar = ({ open, onClose }) => {
 
   const [openBooking, setOpenBooking] = useState(false);
   const [openHotel, setOpenHotel] = useState(false);
+  const [openRoom, setOpenRoom] = useState(false);
+  const [openInventory, setOpenInventory] = useState(false);
 
   const handleNavigation = (path) => {
     navigate(path);
     if (isMobile) onClose();
   };
-
-  const handleToggleBooking = () => setOpenBooking(!openBooking);
-  const handleToggleHotel = () => setOpenHotel(!openHotel);
-
-  const bookingSubItems = [
-    {
-      label: "Upcoming",
-      icon: <UpcomingIcon />,
-      path: "/dashboard/booking/upcoming",
-    },
-    {
-      label: "Complete",
-      icon: <BeenhereIcon />,
-      path: "/dashboard/booking/complete",
-    },
-    {
-      label: "Cancelled",
-      icon: <CancelIcon />,
-      path: "/dashboard/booking/cancelled",
-    },
-  ];
-
-  const hotelSubItems = [
-    {
-      label: "All Hotel",
-      icon: <HomeWorkIcon />,
-      path: "/dashboard/hotel/allhotels",
-    },
-    {
-      label: "Add Hotel",
-      icon: <DomainAddIcon />,
-      path: "/dashboard/hotel/add-hotel",
-    },
-  ];
 
   return (
     <Drawer
@@ -87,123 +59,112 @@ const Sidebar = ({ open, onClose }) => {
       anchor="left"
     >
       <List sx={{ padding: "0" }}>
-        <ListItem
-          button
-          sx={{
-            color: "var(--white-color)",
-            "&:hover": {
-              backgroundColor: "var(--orange-color)",
-              color: "var(--white-color)",
-              cursor: "pointer",
-              "& .MuiSvgIcon-root": { color: "var(--white-color)" },
-            },
-          }}
-          onClick={() => handleNavigation("/dashboard")}
-        >
-          <ListItemIcon>
-            <DashboardIcon sx={{ color: "var(--white-color)" }} />
-          </ListItemIcon>
+        {/* Dashboard */}
+        <ListItem button onClick={() => handleNavigation("/dashboard")} sx={itemStyles}>
+          <ListItemIcon><DashboardIcon sx={iconStyles} /></ListItemIcon>
           <ListItemText primary="Dashboard" />
         </ListItem>
 
-        <ListItem
-          button
-          onClick={handleToggleBooking}
-          sx={{
-            color: "var(--white-color)",
-            "&:hover": {
-              backgroundColor: "var(--orange-color)",
-              color: "var(--white-color)",
-              cursor: "pointer",
-              "& .MuiSvgIcon-root": { color: "var(--white-color)" },
-            },
-          }}
-        >
-          <ListItemIcon>
-            <EventNoteIcon sx={{ color: "var(--white-color)" }} />
-          </ListItemIcon>
+        {/* Booking */}
+        <ListItem button onClick={() => setOpenBooking(!openBooking)} sx={itemStyles}>
+          <ListItemIcon><EventNoteIcon sx={iconStyles} /></ListItemIcon>
           <ListItemText primary="Booking" />
           {openBooking ? <ExpandLess /> : <ExpandMore />}
         </ListItem>
         <Collapse in={openBooking} timeout="auto" unmountOnExit>
-          <List component="div" disablePadding>
-            {bookingSubItems.map((item, index) => (
-              <ListItem
-                button
-                key={index}
-                sx={{
-                  pl: 5,
-                  color: "var(--white-color)",
-                  "&:hover": {
-                    backgroundColor: "var(--orange-color)",
-                    color: "var(--white-color)",
-                    cursor: "pointer",
-                    "& .MuiSvgIcon-root": { color: "var(--white-color)" },
-                  },
-                }}
-                onClick={() => handleNavigation(item.path)}
-              >
-                <ListItemIcon
-                  sx={{ color: "var(--white-color)", minWidth: "35px" }}
-                >
-                  {item.icon}
-                </ListItemIcon>
-                <ListItemText primary={item.label} />
-              </ListItem>
-            ))}
-          </List>
+          {[
+            { label: "Upcoming", icon: <UpcomingIcon />, path: "/dashboard/booking/upcoming" },
+            { label: "Complete", icon: <BeenhereIcon />, path: "/dashboard/booking/complete" },
+            { label: "Cancelled", icon: <CancelIcon />, path: "/dashboard/booking/cancelled" },
+          ].map((item, idx) => (
+            <ListItem button key={idx} sx={subItemStyles} onClick={() => handleNavigation(item.path)}>
+              <ListItemIcon sx={subIconStyles}>{item.icon}</ListItemIcon>
+              <ListItemText primary={item.label} />
+            </ListItem>
+          ))}
         </Collapse>
 
-        <ListItem
-          button
-          onClick={handleToggleHotel}
-          sx={{
-            color: "var(--white-color)",
-            "&:hover": {
-              backgroundColor: "var(--orange-color)",
-              color: "var(--white-color)",
-              cursor: "pointer",
-              "& .MuiSvgIcon-root": { color: "var(--white-color)" },
-            },
-          }}
-        >
-          <ListItemIcon>
-            <ApartmentIcon sx={{ color: "var(--white-color)" }} />
-          </ListItemIcon>
-          <ListItemText primary="Hotels" />
+        {/* Manage Hotel */}
+        <ListItem button onClick={() => setOpenHotel(!openHotel)} sx={itemStyles}>
+          <ListItemIcon><ApartmentIcon sx={iconStyles} /></ListItemIcon>
+          <ListItemText primary="Manage Hotel" />
           {openHotel ? <ExpandLess /> : <ExpandMore />}
         </ListItem>
         <Collapse in={openHotel} timeout="auto" unmountOnExit>
-          <List component="div" disablePadding>
-            {hotelSubItems.map((item, index) => (
-              <ListItem
-                button
-                key={index}
-                sx={{
-                  pl: 5,
-                  color: "var(--white-color)",
-                  "&:hover": {
-                    backgroundColor: "var(--orange-color)",
-                    color: "var(--white-color)",
-                    cursor: "pointer",
-                    "& .MuiSvgIcon-root": { color: "var(--white-color)" },
-                  },
-                }}
-                onClick={() => handleNavigation(item.path)}
-              >
-                <ListItemIcon
-                  sx={{ color: "var(--white-color)", minWidth: "35px" }}
-                >
-                  {item.icon}
-                </ListItemIcon>
-                <ListItemText primary={item.label} />
-              </ListItem>
-            ))}
-          </List>
+          {[
+            { label: "Add Hotel", icon: <DomainAddIcon />, path: "/dashboard/hotel/add-hotel" },
+            { label: "Hotel List", icon: <HomeWorkIcon />, path: "/dashboard/hotel/allhotels" },
+            { label: "Update Hotel", icon: <UpdateIcon />, path: "/dashboard/hotel/update-hotel" },
+          ].map((item, idx) => (
+            <ListItem button key={idx} sx={subItemStyles} onClick={() => handleNavigation(item.path)}>
+              <ListItemIcon sx={subIconStyles}>{item.icon}</ListItemIcon>
+              <ListItemText primary={item.label} />
+            </ListItem>
+          ))}
+        </Collapse>
+
+        {/* Manage Room */}
+        <ListItem button onClick={() => setOpenRoom(!openRoom)} sx={itemStyles}>
+          <ListItemIcon><MeetingRoomIcon sx={iconStyles} /></ListItemIcon>
+          <ListItemText primary="Manage Room" />
+          {openRoom ? <ExpandLess /> : <ExpandMore />}
+        </ListItem>
+        <Collapse in={openRoom} timeout="auto" unmountOnExit>
+          {[
+            { label: "Add Room", icon: <DomainAddIcon />, path: "/dashboard/room/add-room" },
+            { label: "Update Room", icon: <UpdateIcon />, path: "/dashboard/room/update-room" },
+          ].map((item, idx) => (
+            <ListItem button key={idx} sx={subItemStyles} onClick={() => handleNavigation(item.path)}>
+              <ListItemIcon sx={subIconStyles}>{item.icon}</ListItemIcon>
+              <ListItemText primary={item.label} />
+            </ListItem>
+          ))}
+        </Collapse>
+
+        {/* Manage Inventory */}
+        <ListItem button onClick={() => setOpenInventory(!openInventory)} sx={itemStyles}>
+          <ListItemIcon><InventoryIcon sx={iconStyles} /></ListItemIcon>
+          <ListItemText primary="Manage Inventory" />
+          {openInventory ? <ExpandLess /> : <ExpandMore />}
+        </ListItem>
+        <Collapse in={openInventory} timeout="auto" unmountOnExit>
+          {[
+            { label: "Add Inventory", icon: <DomainAddIcon />, path: "/dashboard/inventory/add" },
+            { label: "Show Inventory", icon: <ListAltIcon />, path: "/dashboard/inventory/show" },
+          ].map((item, idx) => (
+            <ListItem button key={idx} sx={subItemStyles} onClick={() => handleNavigation(item.path)}>
+              <ListItemIcon sx={subIconStyles}>{item.icon}</ListItemIcon>
+              <ListItemText primary={item.label} />
+            </ListItem>
+          ))}
         </Collapse>
       </List>
     </Drawer>
   );
 };
+
+const itemStyles = {
+  color: "var(--white-color)",
+  "&:hover": {
+    backgroundColor: "var(--orange-color)",
+    color: "var(--white-color)",
+    cursor: "pointer",
+    "& .MuiSvgIcon-root": { color: "var(--white-color)" },
+  },
+};
+
+const subItemStyles = {
+  pl: 5,
+  color: "var(--white-color)",
+  "&:hover": {
+    backgroundColor: "var(--orange-color)",
+    color: "var(--white-color)",
+    cursor: "pointer",
+    "& .MuiSvgIcon-root": { color: "var(--white-color)" },
+  },
+};
+
+const iconStyles = { color: "var(--white-color)" };
+const subIconStyles = { color: "var(--white-color)", minWidth: "35px" };
 
 export default Sidebar;

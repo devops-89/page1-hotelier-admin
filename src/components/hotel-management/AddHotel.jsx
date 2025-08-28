@@ -17,8 +17,8 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import { Form, Formik, ErrorMessage } from "formik";
 import { Link } from "react-router-dom";
-import { AddHotelValidationSchema } from "../utils/validationSchema";
-import { HotlierController } from "../api/hotlierController";
+import { AddHotelValidationSchema } from "../../utils/validationSchema";
+import { HotlierController } from "../../api/hotlierController";
 
 const AddHotel = () => {
   const initialValues = {
@@ -47,7 +47,7 @@ const AddHotel = () => {
     base_price: 0.0,
     tax_percentage: 0.0,
     currency: "INR",
-amenities: {
+    amenities: {
       wifi: false,
       parking: false,
       ac: false,
@@ -126,7 +126,40 @@ amenities: {
         validationSchema={AddHotelValidationSchema}
         onSubmit={(values) => {
           console.log(values);
-          HotlierController.addHotel(values)
+
+          const formData = new FormData();
+
+          // append all textfields
+          for (const key in values) {
+            if (key != "main_image" && key !== "gallery_images" && key !== "amenities") {
+              formData.append(key, values[key]);
+            }
+          }
+
+           if (values.amenities) {
+      formData.append("amenities", JSON.stringify(values.amenities));
+    }
+
+          // Append single image files
+          if (values.main_image.length > 0 && values.main_image[0].file) {
+            formData.append("main_image", values.main_image[0].file);
+          }
+
+          // Append multiple images 
+          if (values.gallery_images?.length > 0) {
+            const galleryArray = values.gallery_images.map(
+              (previewFile) => previewFile.file
+            );
+            galleryArray.forEach((file) => {
+              formData.append("gallery_images", file);
+            });
+          }
+
+          
+
+          console.log("fomdata for adding hotel:",formData);
+
+          HotlierController.addHotel(formData)
             .then((response) => {
               console.log(response);
             })
@@ -136,48 +169,62 @@ amenities: {
         }}
       >
         {({ values, handleChange, handleBlur, setFieldValue }) => {
-          // 🟡 Dropzone for main_image (single)
+          
+ // main image logic start
+          const { getRootProps: mainRootProps, getInputProps: mainInputProps } =
+            useDropzone({
+              onDrop: (acceptedFiles) => {
+                const file = acceptedFiles[0];
+                console.log("file: ",file);
+                if (file) {
+                  console.log("file", file);
+                  const previewFile = {
+                    preview: URL.createObjectURL(file),
+                    file,
+                    path: file.path || file.name,
+                    relativePath: file.path || file.name,
+                  };
+                  console.log("preview File:",previewFile.file);
+
+                  setFieldValue("main_image", [previewFile]);
+                }
+              },
+              accept: {
+                "image/jpeg": [],
+                "image/png": [],
+                "image/gif": [],
+                "image/svg+xml": [],
+                "image/jpg": [],
+              },
+              multiple: false,
+            });
+          //   main image logic end
+
+
+
+ // gallery image logic start
           const {
-            getRootProps: getMainRootProps,
-            getInputProps: getMainInputProps,
+            getRootProps: galleryRootProps,
+            getInputProps: galleryInputProps,
           } = useDropzone({
             onDrop: (acceptedFiles) => {
-              const file = acceptedFiles[0];
-              if (file) {
-                const preview = Object.assign(file, {
-                  preview: URL.createObjectURL(file),
-                });
-                console.log(preview);
-                setFieldValue("main_image", preview);
-              }
-            },
-            accept: {
-              "image/jpeg": [],
-              "image/png": [],
-              "image/jpg": [],
-              "image/webp": [],
-            },
-            multiple: false,
-          });
+              // Optional: generate preview images if needed for UI
+              const previewFiles = acceptedFiles.map((file) => ({
+                preview: URL.createObjectURL(file),
+                file,
+                path: file.path || file.name,
+                relativePath: file.path || file.name,
+              }));
 
-          //  code for multiple images selection
-          const onDrop = (acceptedFiles) => {
-            const updatedFiles = acceptedFiles.map((file) =>
-              Object.assign(file, { preview: URL.createObjectURL(file) })
-            );
-            setFieldValue("gallery_images", [
-              ...values.gallery_images,
-              ...updatedFiles,
-            ]);
-          };
+              // ✅ Only send raw files to Formik state
+              setFieldValue("gallery_images", [
+                ...(values.gallery_images || []),
+                ...previewFiles,
+              ]);
 
-          const removeImage = (index) => {
-            const updated = [...values.gallery_images];
-            updated.splice(index, 1);
-            setFieldValue("gallery_images", updated);
-          };
-          const { getRootProps, getInputProps } = useDropzone({
-            onDrop,
+              // Optional: if you need previewFiles for rendering, use useState to store them separately
+              // setGalleryPreviewImages([...galleryPreviewImages, ...previewFiles]);
+            },
             accept: {
               "image/jpeg": [],
               "image/png": [],
@@ -187,6 +234,7 @@ amenities: {
             },
             multiple: true,
           });
+          // gallery image logic end
 
           return (
             <Form>
@@ -404,7 +452,6 @@ amenities: {
                         Hotler Phone
                       </FormLabel>
                       <TextField
-                         
                         size="small"
                         id="contact_phone"
                         variant="outlined"
@@ -936,6 +983,70 @@ amenities: {
                       gap: "10px",
                     }}
                   >
+                    {/* Main Image start */}
+                    <Grid item xs={12} sx={{ width: "100%" }}>
+                      <Box sx={{ width: "100%", marginTop: 2 }}>
+                        <FormLabel sx={{ fontWeight: 500 }}>
+                          Main Image
+                        </FormLabel>
+                        <Box
+                          {...mainRootProps()}
+                          sx={{
+                            border: "1px dashed gray",
+                            padding: 2,
+                            textAlign: "center",
+                            cursor: "pointer",
+                            mt: 1,
+                          }}
+                        >
+                          <input {...mainInputProps()} />
+                          <Typography>Drop a file to upload</Typography>
+                          <Typography variant="body2">or</Typography>
+                          <Button variant="contained" color="error">
+                            Upload an image
+                          </Button>
+                        </Box>
+                       
+
+                        {values.main_image && (
+                          <Box
+                            sx={{
+                              mt: 2,
+                              width: 100,
+                              height: 100,
+                              borderRadius: 1,
+                              overflow: "hidden",
+                              position: "relative",
+                              border: "1px solid var(--black-color)",
+                            }}
+                          >
+                            <img
+                              src={values.main_image.preview}
+                              alt="main-preview"
+                              style={{
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "cover",
+                              }}
+                            />
+                            <IconButton
+                              size="small"
+                              onClick={() => setFieldValue("main_image", null)}
+                              sx={{
+                                position: "absolute",
+                                top: 2,
+                                right: 2,
+                                backgroundColor: "rgba(255, 255, 255, 0.7)",
+                              }}
+                            >
+                              <CloseIcon fontSize="small" />
+                            </IconButton>
+                          </Box>
+                        )}
+                      </Box>
+                    </Grid>
+                    {/* second image end */}
+
                     <Grid item xs={12} sx={{ width: "100%" }}>
                       <Box sx={{ width: "100%", marginTop: 2 }}>
                         <FormLabel
@@ -946,7 +1057,7 @@ amenities: {
                         </FormLabel>
 
                         <Box
-                          {...getRootProps()}
+                          {...galleryRootProps()}
                           sx={{
                             border: "1px dashed gray",
                             padding: "20px",
@@ -955,7 +1066,7 @@ amenities: {
                             marginTop: 1,
                           }}
                         >
-                          <input {...getInputProps()} />
+                          <input {...galleryInputProps()} />
                           <Typography>Drop Files To Upload</Typography>
                           <Typography variant="body2">or</Typography>
                           <Button variant="contained" color="error">
@@ -1009,74 +1120,6 @@ amenities: {
                         </Box>
                       </Box>
                     </Grid>
-
-                    {/* Main Image start */}
-                    <Grid item xs={12} sx={{ width: "100%" }}>
-                      <Box sx={{ width: "100%", marginTop: 2 }}>
-                        <FormLabel sx={{ fontWeight: 500 }}>
-                          Main Image
-                        </FormLabel>
-                        <Box
-                          {...getMainRootProps()}
-                          sx={{
-                            border: "1px dashed gray",
-                            padding: 2,
-                            textAlign: "center",
-                            cursor: "pointer",
-                            mt: 1,
-                          }}
-                        >
-                          <input {...getMainInputProps()} />
-                          <Typography>Drop a file to upload</Typography>
-                          <Typography variant="body2">or</Typography>
-                          <Button variant="contained" color="error">
-                            Upload an image
-                          </Button>
-                        </Box>
-                        {/* {touched.main_image && errors.main_image && (
-                  <Typography color="error" variant="body2" mt={1}>
-                    {errors.main_image}
-                  </Typography>
-                )} */}
-
-                        {values.main_image && (
-                          <Box
-                            sx={{
-                              mt: 2,
-                              width: 100,
-                              height: 100,
-                              borderRadius: 1,
-                              overflow: "hidden",
-                              position: "relative",
-                              border: "1px solid var(--black-color)",
-                            }}
-                          >
-                            <img
-                              src={values.main_image.preview}
-                              alt="main-preview"
-                              style={{
-                                width: "100%",
-                                height: "100%",
-                                objectFit: "cover",
-                              }}
-                            />
-                            <IconButton
-                              size="small"
-                              onClick={() => setFieldValue("main_image", null)}
-                              sx={{
-                                position: "absolute",
-                                top: 2,
-                                right: 2,
-                                backgroundColor: "rgba(255, 255, 255, 0.7)",
-                              }}
-                            >
-                              <CloseIcon fontSize="small" />
-                            </IconButton>
-                          </Box>
-                        )}
-                      </Box>
-                    </Grid>
-                    {/* second image end */}
 
                     <Grid size={{ sx: 12 }} sx={{ width: "100%" }}>
                       <FormLabel

@@ -6,9 +6,10 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import UpcomingBooking from "./pages/UpcomingBooking.jsx";
 import CompleteBooking from "./pages/CompleteBooking.jsx";
 import CancelledBooking from "./pages/CancelledBooking.jsx";
-import AddHotel from './pages/AddHotel.jsx';
+import AddHotel from "./components/hotel-management/AddHotel.jsx";
 import ProtectedRoute from "./components/auth/ProtectedRoute.jsx";
 import AllHotel from "./pages/AllHotel.jsx";
+import AddRoom from "./components/room-management/AddRoom.jsx";
 
 function App() {
   const router = createBrowserRouter([
@@ -48,6 +49,14 @@ function App() {
           path: "/dashboard/hotel/add-hotel",
           element: <AddHotel />,
         },
+        {
+          path:"/dashboard/room/add-room",
+          element: <AddRoom />
+        },
+         {
+          path:"/dashboard/hotel/add-inventory",
+          element: <AddRoom />
+        }
       ],
     },
 
