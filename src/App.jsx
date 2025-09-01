@@ -10,6 +10,7 @@ import AddHotel from "./components/hotel-management/AddHotel.jsx";
 import ProtectedRoute from "./components/auth/ProtectedRoute.jsx";
 import AllHotel from "./pages/AllHotel.jsx";
 import AddRoom from "./components/room-management/AddRoom.jsx";
+import InventoryPage from "./pages/InventoryPage.jsx";
 
 function App() {
   const router = createBrowserRouter([
@@ -50,13 +51,13 @@ function App() {
           element: <AddHotel />,
         },
         {
-          path:"/dashboard/room/add-room",
-          element: <AddRoom />
+          path: "/dashboard/room/add-room",
+          element: <AddRoom />,
         },
-         {
-          path:"/dashboard/hotel/add-inventory",
-          element: <AddRoom />
-        }
+        {
+          path: "/dashboard/hotel/:hotelId/inventory",
+          element: <InventoryPage />,
+        },
       ],
     },
 

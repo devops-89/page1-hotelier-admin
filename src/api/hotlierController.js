@@ -51,6 +51,15 @@ export const HotlierController = {
     }
 
 
+  },
+  roomsByHotelId:async(id)=>{
+    try{
+         let result=await securedHotlierApi.get(`hotelier-room-types/rooms?hotelId=${id}`);
+         return result;
+    }
+    catch(error){
+      throw error;
+    }
   }
   
 };

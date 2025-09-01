@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import VisibilityIcon from '@mui/icons-material/Visibility';
 
-import DeleteIcon from '@mui/icons-material/Delete';
+import AddIcon from "@mui/icons-material/Add";
+import { useNavigate } from "react-router-dom";
+import AmenitiesChips from "./ui/AmenitiesChips";
 import {
   Table,
   TableBody,
@@ -22,7 +23,7 @@ import {
   Select,
 } from "@mui/material";
 import { useDebounce } from "../hooks/debounce";
-import FullScreenDialog from "./ui/FullScreenDialog";
+
 
 const HotelList = ({ data, onActionClick, table_heading }) => {
 
@@ -32,6 +33,7 @@ const HotelList = ({ data, onActionClick, table_heading }) => {
   const [entriesPerPage, setEntriesPerPage] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
   const [open,setOpen]=useState(false);
+  const navigate=useNavigate();
 
   const filterKeys = ["name", "email"];
 
@@ -46,6 +48,8 @@ const HotelList = ({ data, onActionClick, table_heading }) => {
     (currentPage - 1) * entriesPerPage,
     currentPage * entriesPerPage
   );
+
+
 
   return (
     <Box>
@@ -153,45 +157,35 @@ const HotelList = ({ data, onActionClick, table_heading }) => {
                   <TableCell>{item.city}</TableCell>
                   <TableCell>{item.country}</TableCell>
                  
-                  <TableCell align="center"
-                    sx={{padding:0}}
-                  >
-            <Box sx={{display: "flex",justifyContent:"center",alignItems:"center", height:'100%', gap:'2px',padding:1}}>
-                      <Button
-                      variant="contained"
-                      onClick={() => onViewClick(item.id)}
-                      sx={{
-                        minWidth: "32px",
-                        padding: "4px",
-                      
-                        backgroundColor: "var(--orange-color)",
-                        "&:hover": {
-                          backgroundColor: "var(--blue-color)",
-                        },
-                      }}
-                    >
-                      <VisibilityIcon fontSize="small" />
-                    </Button>
-                    
-                     <FullScreenDialog hotel={item} />
-                    
-
-                    <Button
-                      variant="contained"
-                      onClick={() => onDeleteClick(item.id)}
-                      sx={{
-                        minWidth: "32px",
-                        padding: "4px",
-                        backgroundColor: "var(--orange-color)",
-                        "&:hover": {
-                          backgroundColor: "var(--blue-color)",
-                        },
-                      }}
-                    >
-                      <DeleteIcon fontSize="small" />
-                    </Button>
-            </Box>
-                  </TableCell>
+                  <TableCell align="center" sx={{ padding: 0 }}>
+  <Box
+    sx={{
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      height: "100%",
+      gap: "2px",
+      padding: 1,
+    }}
+  >
+    <Button
+      variant="contained"
+      onClick={() => navigate(`/dashboard/hotel/${item.hotel_id}/inventory`)} 
+      sx={{
+        minWidth: "100px",
+        padding: "6px 12px",
+        backgroundColor: "var(--orange-color)",
+        fontWeight: "600",
+        textTransform: "none",
+        "&:hover": {
+          backgroundColor: "var(--blue-color)",
+        },
+      }}
+    >
+    <AddIcon /> Inventory
+    </Button>
+  </Box>
+</TableCell>
                 </TableRow>
               ))
             ) : (
@@ -234,40 +228,6 @@ const headStyle = {
   color: "var(--white-color)",
 };
 
-// ✅ AmenitiesChips Component
-const AmenitiesChips = ({ amenities }) => {
-  const [showAll, setShowAll] = useState(false);
 
-  const filteredAmenities = Object.entries(amenities)
-    .filter(([_, value]) => value === true)
-    .map(([key]) => key);
-
-  const visibleAmenities = showAll
-    ? filteredAmenities
-    : filteredAmenities.slice(0, 3);
-
-  return (
-    <Box sx={{ display: "flex", flexWrap: "wrap", gap: "5px" }}>
-      {visibleAmenities.map((amenity, index) => (
-        <Chip
-          key={index}
-          label={amenity}
-          size="small"
-          color="primary"
-          variant="outlined"
-        />
-      ))}
-      {filteredAmenities.length > 3 && (
-        <Chip
-          label={showAll ? "Show Less" : "...more"}
-          size="small"
-          variant="filled"
-          onClick={() => setShowAll(!showAll)}
-          sx={{ cursor: "pointer", fontWeight: "bold" }}
-        />
-      )}
-    </Box>
-  );
-};
 
 export default HotelList;
