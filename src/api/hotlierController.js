@@ -3,14 +3,19 @@ import { securedHotlierApi } from "./config";
 export const HotlierController = {
   addHotel: async (data) => {
     try {
-      const isFormData=data instanceof FormData;
+      const isFormData = data instanceof FormData;
 
-      const config={
-        headers:isFormData? {"Content-Type":"multipart/form-data"}:{"Content-Type":"application/json"}
+      const config = {
+        headers: isFormData
+          ? { "Content-Type": "multipart/form-data" }
+          : { "Content-Type": "application/json" },
       };
 
-
-      const result = await securedHotlierApi.post("/hotelier/add-hotel", data,config);
+      const result = await securedHotlierApi.post(
+        "/hotelier/add-hotel",
+        data,
+        config
+      );
       return result;
     } catch (error) {
       throw error;
@@ -35,22 +40,24 @@ export const HotlierController = {
       throw error;
     }
   },
-  addRoom:async (data)=>{
-       try {
-      const isFormData=data instanceof FormData;
+  addRoom: async (data) => {
+    try {
+      const isFormData = data instanceof FormData;
 
-      const config={
-        headers:isFormData? {"Content-Type":"multipart/form-data"}:{"Content-Type":"application/json"}
+      const config = {
+        headers: isFormData
+          ? { "Content-Type": "multipart/form-data" }
+          : { "Content-Type": "application/json" },
       };
 
-
-      const result = await securedHotlierApi.post("/hotelier/add-hotel", data,config);
+      const result = await securedHotlierApi.post(
+        "/hotelier-room-types/add-room",
+        data,
+        config
+      );
       return result;
     } catch (error) {
       throw error;
     }
-
-
-  }
-  
+  },
 };

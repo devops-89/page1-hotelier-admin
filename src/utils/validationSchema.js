@@ -1,5 +1,4 @@
 import * as Yup from "yup";
-
 export const validationSchema = Yup.object({
   email: Yup.string()
     .email("Invalid email address")
@@ -54,5 +53,47 @@ export const AddHotelValidationSchema = Yup.object().shape({
     spa: Yup.boolean(),
     bar: Yup.boolean(),
     laundry: Yup.boolean(),
+  }),
+});
+
+export const AddRoomValidationSchema = Yup.object().shape({
+  hotel_id: Yup.string().required("Hotel ID is required!"),
+  room_type: Yup.string().required("Room type is required!"),
+  room_title: Yup.string().required("Room title is required!"),
+  room_description: Yup.string().required("Room description is required!"),
+
+  base_price: Yup.number()
+    .min(0, "Base price must be greater than 0!")
+    .required("Base price is required"),
+  tax_percentage: Yup.number()
+    .min(0, "Tax Percentage must not be less than 0!")
+    .max(100, "Tax Percentage must not be greater than 100!")
+    .required("Tax percentage is required"),
+  currency: Yup.string().required("Currency is required"),
+
+  max_adults: Yup.number()
+    .min(1, "At least 1 adult required")
+    .required("Max adults is required"),
+  max_children: Yup.number()
+    .min(0, "Children cannot be negative")
+    .required("Max children is required"),
+  max_guests: Yup.number()
+    .min(1, "At least 1 guest required")
+    .required("Max guests is required"),
+  number_of_rooms: Yup.number()
+    .min(1, "At least 1 room required")
+    .required("Number of rooms is required"),
+  available_rooms: Yup.number()
+    .min(0, "Available rooms cannot be negative")
+    .required("Available rooms is required"),
+
+  amenities: Yup.object().shape({
+    wifi: Yup.boolean(),
+    ac: Yup.boolean(),
+    tv: Yup.boolean(),
+    balcony: Yup.boolean(),
+    attached_bathroom: Yup.boolean(),
+    room_service: Yup.boolean(),
+    breakfast_included: Yup.boolean(),
   }),
 });

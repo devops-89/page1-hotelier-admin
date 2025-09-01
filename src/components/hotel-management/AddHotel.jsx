@@ -131,21 +131,25 @@ const AddHotel = () => {
 
           // append all textfields
           for (const key in values) {
-            if (key != "main_image" && key !== "gallery_images" && key !== "amenities") {
+            if (
+              key != "main_image" &&
+              key !== "gallery_images" &&
+              key !== "amenities"
+            ) {
               formData.append(key, values[key]);
             }
           }
 
-           if (values.amenities) {
-      formData.append("amenities", JSON.stringify(values.amenities));
-    }
+          if (values.amenities) {
+            formData.append("amenities", JSON.stringify(values.amenities));
+          }
 
           // Append single image files
           if (values.main_image.length > 0 && values.main_image[0].file) {
             formData.append("main_image", values.main_image[0].file);
           }
 
-          // Append multiple images 
+          // Append multiple images
           if (values.gallery_images?.length > 0) {
             const galleryArray = values.gallery_images.map(
               (previewFile) => previewFile.file
@@ -155,9 +159,7 @@ const AddHotel = () => {
             });
           }
 
-          
-
-          console.log("fomdata for adding hotel:",formData);
+          console.log("fomdata for adding hotel:", formData);
 
           HotlierController.addHotel(formData)
             .then((response) => {
@@ -169,13 +171,12 @@ const AddHotel = () => {
         }}
       >
         {({ values, handleChange, handleBlur, setFieldValue }) => {
-          
- // main image logic start
+          // main image logic start
           const { getRootProps: mainRootProps, getInputProps: mainInputProps } =
             useDropzone({
               onDrop: (acceptedFiles) => {
                 const file = acceptedFiles[0];
-                console.log("file: ",file);
+                console.log("file: ", file);
                 if (file) {
                   console.log("file", file);
                   const previewFile = {
@@ -184,7 +185,7 @@ const AddHotel = () => {
                     path: file.path || file.name,
                     relativePath: file.path || file.name,
                   };
-                  console.log("preview File:",previewFile.file);
+                  console.log("preview File:", previewFile.file);
 
                   setFieldValue("main_image", [previewFile]);
                 }
@@ -200,9 +201,7 @@ const AddHotel = () => {
             });
           //   main image logic end
 
-
-
- // gallery image logic start
+          // gallery image logic start
           const {
             getRootProps: galleryRootProps,
             getInputProps: galleryInputProps,
@@ -392,7 +391,6 @@ const AddHotel = () => {
                         onChange={handleChange}
                         onBlur={handleBlur}
                         fullWidth
-                        required
                         sx={{
                           marginTop: 1,
                           color: "var(--black-color)",
@@ -427,7 +425,6 @@ const AddHotel = () => {
                         onChange={handleChange}
                         onBlur={handleBlur}
                         fullWidth
-                        required
                         sx={{
                           marginTop: 1,
                           color: "var(--black-color)",
@@ -461,7 +458,6 @@ const AddHotel = () => {
                         onChange={handleChange}
                         onBlur={handleBlur}
                         fullWidth
-                        required
                         sx={{
                           marginTop: 2,
                           color: "var(--black-color)",
@@ -536,7 +532,6 @@ const AddHotel = () => {
                         onChange={handleChange}
                         onBlur={handleBlur}
                         fullWidth
-                        required
                         sx={{
                           marginTop: 1,
                           color: "var(--black-color)",
@@ -629,7 +624,6 @@ const AddHotel = () => {
                         onChange={handleChange}
                         onBlur={handleBlur}
                         fullWidth
-                        required
                         sx={{
                           marginTop: 1,
                           color: "var(--black-color)",
@@ -661,7 +655,6 @@ const AddHotel = () => {
                         onChange={handleChange}
                         onBlur={handleBlur}
                         fullWidth
-                        required
                         sx={{
                           marginTop: 1,
                           color: "var(--black-color)",
@@ -1006,7 +999,6 @@ const AddHotel = () => {
                             Upload an image
                           </Button>
                         </Box>
-                       
 
                         {values.main_image && (
                           <Box
@@ -1139,7 +1131,6 @@ const AddHotel = () => {
                         onBlur={handleBlur}
                         rows={4}
                         fullWidth
-                        required
                         sx={{
                           marginTop: 1,
                           color: "var(--black-color)",
