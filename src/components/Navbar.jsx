@@ -12,8 +12,8 @@ import NotificationsIcon from "@mui/icons-material/Notifications";
 import Avatar from "@mui/material/Avatar";
 import { styled } from "@mui/material/styles";
 import logoSrc from "../assets/logo.png";
-import LogoutIcon from '@mui/icons-material/Logout';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import LogoutIcon from "@mui/icons-material/Logout";
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { useMediaQuery, useTheme, Menu, MenuItem } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
@@ -34,7 +34,7 @@ const Navbar = ({
     setAnchorEl(event.currentTarget);
   };
 
-  const navigate=useNavigate();
+  const navigate = useNavigate();
 
   const handleMenuToggle = () => {
     setMenuOpen(!open);
@@ -46,20 +46,18 @@ const Navbar = ({
   };
 
   const handleLogout = () => {
-    if (confirm('Are are sure?')) {
-      localStorage.removeItem('access_token');
-      navigate('/')
+    if (confirm("Are are sure?")) {
+      localStorage.removeItem("access_token");
+      navigate("/");
       dispatch(
         setToast({
           open: true,
           message: "Logout Successful",
           severity: TOAST_STATUS.SUCCESS,
         })
-      )
+      );
     }
-
-
-  }
+  };
 
   return (
     <AppBar
@@ -91,25 +89,6 @@ const Navbar = ({
 
         {/* Items */}
         <Box display="flex" alignItems="center">
-          {/* Mail Icon */}
-          <IconButton sx={{ color: "var(--orange-color)" }}>
-            <Badge badgeContent={mailCount} color="error">
-              <MailIcon />
-            </Badge>
-          </IconButton>
-
-          {/* Notifications Icon */}
-          <IconButton sx={{ color: "var(--orange-color)" }}>
-            <Badge badgeContent={notificationCount} color="error">
-              <NotificationsIcon />
-            </Badge>
-          </IconButton>
-
-          {/* Avatar
-          <IconButton sx={{ color: "black" }}>
-            <Avatar alt="User" src={avatarSrc} />
-          </IconButton> */}
-          {/* Avatar */}
           <IconButton
             sx={{ color: "black" }}
             id="basic-button"

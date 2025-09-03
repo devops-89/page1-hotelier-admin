@@ -15,12 +15,12 @@ import ApartmentIcon from "@mui/icons-material/Apartment";
 import EventNoteIcon from "@mui/icons-material/EventNote";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
-import HomeWorkIcon from '@mui/icons-material/HomeWork';
-import DomainAddIcon from '@mui/icons-material/DomainAdd';
-import MeetingRoomIcon from '@mui/icons-material/MeetingRoom';
-import InventoryIcon from '@mui/icons-material/Inventory';
-import ListAltIcon from '@mui/icons-material/ListAlt';
-import UpdateIcon from '@mui/icons-material/Update';
+import HomeWorkIcon from "@mui/icons-material/HomeWork";
+import DomainAddIcon from "@mui/icons-material/DomainAdd";
+import MeetingRoomIcon from "@mui/icons-material/MeetingRoom";
+import InventoryIcon from "@mui/icons-material/Inventory";
+import ListAltIcon from "@mui/icons-material/ListAlt";
+import UpdateIcon from "@mui/icons-material/Update";
 import { useTheme, useMediaQuery } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
@@ -60,24 +60,53 @@ const Sidebar = ({ open, onClose }) => {
     >
       <List sx={{ padding: "0" }}>
         {/* Dashboard */}
-        <ListItem button onClick={() => handleNavigation("/dashboard")} sx={itemStyles}>
-          <ListItemIcon><DashboardIcon sx={iconStyles} /></ListItemIcon>
+        <ListItem
+          button
+          onClick={() => handleNavigation("/dashboard")}
+          sx={itemStyles}
+        >
+          <ListItemIcon>
+            <DashboardIcon sx={iconStyles} />
+          </ListItemIcon>
           <ListItemText primary="Dashboard" />
         </ListItem>
 
         {/* Booking */}
-        <ListItem button onClick={() => setOpenBooking(!openBooking)} sx={itemStyles}>
-          <ListItemIcon><EventNoteIcon sx={iconStyles} /></ListItemIcon>
+        <ListItem
+          button
+          onClick={() => setOpenBooking(!openBooking)}
+          sx={itemStyles}
+        >
+          <ListItemIcon>
+            <EventNoteIcon sx={iconStyles} />
+          </ListItemIcon>
           <ListItemText primary="Booking" />
           {openBooking ? <ExpandLess /> : <ExpandMore />}
         </ListItem>
         <Collapse in={openBooking} timeout="auto" unmountOnExit>
           {[
-            { label: "Upcoming", icon: <UpcomingIcon />, path: "/dashboard/booking/upcoming" },
-            { label: "Complete", icon: <BeenhereIcon />, path: "/dashboard/booking/complete" },
-            { label: "Cancelled", icon: <CancelIcon />, path: "/dashboard/booking/cancelled" },
+            {
+              label: "Upcoming",
+              icon: <UpcomingIcon />,
+              path: "/dashboard/booking/upcoming",
+            },
+            {
+              label: "Complete",
+              icon: <BeenhereIcon />,
+              path: "/dashboard/booking/complete",
+            },
+            {
+              label: "Cancelled",
+              icon: <CancelIcon />,
+              path: "/dashboard/booking/cancelled",
+            },
           ].map((item, idx) => (
-            <ListItem button key={idx} sx={subItemStyles} onClick={() => handleNavigation(item.path)}>
+            <ListItem
+              button
+              key={idx}
+              sx={subItemStyles}
+              onClick={() => handleNavigation(item.path)}
+            >
               <ListItemIcon sx={subIconStyles}>{item.icon}</ListItemIcon>
               <ListItemText primary={item.label} />
             </ListItem>
@@ -85,18 +114,41 @@ const Sidebar = ({ open, onClose }) => {
         </Collapse>
 
         {/* Manage Hotel */}
-        <ListItem button onClick={() => setOpenHotel(!openHotel)} sx={itemStyles}>
-          <ListItemIcon><ApartmentIcon sx={iconStyles} /></ListItemIcon>
+        <ListItem
+          button
+          onClick={() => setOpenHotel(!openHotel)}
+          sx={itemStyles}
+        >
+          <ListItemIcon>
+            <ApartmentIcon sx={iconStyles} />
+          </ListItemIcon>
           <ListItemText primary="Manage Hotel" />
           {openHotel ? <ExpandLess /> : <ExpandMore />}
         </ListItem>
         <Collapse in={openHotel} timeout="auto" unmountOnExit>
           {[
-            { label: "Add Hotel", icon: <DomainAddIcon />, path: "/dashboard/hotel/add-hotel" },
-            { label: "Hotel List", icon: <HomeWorkIcon />, path: "/dashboard/hotel/allhotels" },
-            { label: "Update Hotel", icon: <UpdateIcon />, path: "/dashboard/hotel/update-hotel" },
+            {
+              label: "Add Hotel",
+              icon: <DomainAddIcon />,
+              path: "/dashboard/hotel/add-hotel",
+            },
+            {
+              label: "Hotel List",
+              icon: <HomeWorkIcon />,
+              path: "/dashboard/hotel/allhotels",
+            },
+            {
+              label: "Update Hotel",
+              icon: <UpdateIcon />,
+              path: "/dashboard/hotel/update-hotel",
+            },
           ].map((item, idx) => (
-            <ListItem button key={idx} sx={subItemStyles} onClick={() => handleNavigation(item.path)}>
+            <ListItem
+              button
+              key={idx}
+              sx={subItemStyles}
+              onClick={() => handleNavigation(item.path)}
+            >
               <ListItemIcon sx={subIconStyles}>{item.icon}</ListItemIcon>
               <ListItemText primary={item.label} />
             </ListItem>
@@ -105,34 +157,31 @@ const Sidebar = ({ open, onClose }) => {
 
         {/* Manage Room */}
         <ListItem button onClick={() => setOpenRoom(!openRoom)} sx={itemStyles}>
-          <ListItemIcon><MeetingRoomIcon sx={iconStyles} /></ListItemIcon>
+          <ListItemIcon>
+            <MeetingRoomIcon sx={iconStyles} />
+          </ListItemIcon>
           <ListItemText primary="Manage Room" />
           {openRoom ? <ExpandLess /> : <ExpandMore />}
         </ListItem>
         <Collapse in={openRoom} timeout="auto" unmountOnExit>
           {[
-            { label: "Add Room", icon: <DomainAddIcon />, path: "/dashboard/room/add-room" },
-            { label: "Update Room", icon: <UpdateIcon />, path: "/dashboard/room/update-room" },
+            {
+              label: "Add Room",
+              icon: <DomainAddIcon />,
+              path: "/dashboard/room/add-room",
+            },
+            // {
+            //   label: "Update Room",
+            //   icon: <UpdateIcon />,
+            //   path: "/dashboard/room/update-room",
+            // },
           ].map((item, idx) => (
-            <ListItem button key={idx} sx={subItemStyles} onClick={() => handleNavigation(item.path)}>
-              <ListItemIcon sx={subIconStyles}>{item.icon}</ListItemIcon>
-              <ListItemText primary={item.label} />
-            </ListItem>
-          ))}
-        </Collapse>
-
-        {/* Manage Inventory */}
-        <ListItem button onClick={() => setOpenInventory(!openInventory)} sx={itemStyles}>
-          <ListItemIcon><InventoryIcon sx={iconStyles} /></ListItemIcon>
-          <ListItemText primary="Manage Inventory" />
-          {openInventory ? <ExpandLess /> : <ExpandMore />}
-        </ListItem>
-        <Collapse in={openInventory} timeout="auto" unmountOnExit>
-          {[
-            { label: "Add Inventory", icon: <DomainAddIcon />, path: "/dashboard/inventory/add" },
-            { label: "Show Inventory", icon: <ListAltIcon />, path: "/dashboard/inventory/show" },
-          ].map((item, idx) => (
-            <ListItem button key={idx} sx={subItemStyles} onClick={() => handleNavigation(item.path)}>
+            <ListItem
+              button
+              key={idx}
+              sx={subItemStyles}
+              onClick={() => handleNavigation(item.path)}
+            >
               <ListItemIcon sx={subIconStyles}>{item.icon}</ListItemIcon>
               <ListItemText primary={item.label} />
             </ListItem>

@@ -11,12 +11,17 @@ import ProtectedRoute from "./components/auth/ProtectedRoute.jsx";
 import AllHotel from "./pages/AllHotel.jsx";
 import AddRoom from "./components/room-management/AddRoom.jsx";
 import InventoryPage from "./pages/InventoryPage.jsx";
+import Profile from "./pages/Profile.jsx";
 
 function App() {
   const router = createBrowserRouter([
     {
       path: "/",
       element: <Login />,
+    },
+    {
+      path: "/dashboard/profile",
+      element: <Profile />,
     },
     {
       path: "/dashboard",
