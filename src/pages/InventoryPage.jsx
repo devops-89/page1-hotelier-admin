@@ -129,7 +129,7 @@ const InventoryPage = () => {
                     >
                       Add Inventory
                     </Button> */}
-                    <InventoryDrawer />
+                    <InventoryDrawer roomId={room?.id} />
                   </TableCell>
                 </TableRow>
               ))

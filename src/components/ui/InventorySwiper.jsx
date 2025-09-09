@@ -16,6 +16,7 @@ import {
   CardContent,
   IconButton
 } from "@mui/material";
+import { HotlierController } from "../../api/hotlierController";
 
 export default function InventoryDrawer({ roomId, onSubmitInventory }) {
   const [open, setOpen] = React.useState(false);
@@ -63,30 +64,46 @@ export default function InventoryDrawer({ roomId, onSubmitInventory }) {
     });
   };
 
-  const handleSubmit = () => {
-    if (Object.keys(inventoryData).length === 0) {
-      alert("Please select at least one date");
-      return;
-    }
+  const handleSubmit = async () => {
+  if (Object.keys(inventoryData).length === 0) {
+    alert("Please select at least one date");
+    return;
+  }
 
-    const payload = {
-      roomTypeId: roomId,
-      inventory: Object.entries(inventoryData).map(([date, values]) => ({
-        date,
-        available: values.available,
-        rooms: values.rooms ? Number(values.rooms) : undefined,
-        price: values.price ? Number(values.price) : undefined
-      }))
-    };
+  const payload = {
+    roomTypeId: roomId,
+    inventory: Object.entries(inventoryData).map(([date, values]) => ({
+      date,
+      available: values.available,
+      rooms: values.rooms ? Number(values.rooms) : undefined,
+      price: values.price ? Number(values.price) : undefined
+    }))
+  };
 
-    console.log("Inventory Data Payload:", payload);
+  console.log("Inventory Data Payload:", payload);
 
+  try {
+    // API call to backend
+const response=await HotlierController.generateInventory(payload);
+console.log("API Response:", response.data);
+
+    // if parent callback is passed, send data upward
     if (onSubmitInventory) onSubmitInventory(payload);
 
-    // reset
+    alert("Inventory added successfully!");
+
+    // reset form + close drawer
     setInventoryData({});
     setOpen(false);
-  };
+
+  } catch (error) {
+    console.error("Error adding inventory:", error);
+    alert(
+      error.response?.data?.message || "Failed to add inventory. Please try again."
+    );
+  }
+};
+
 
   const drawerContent = (
     <Box sx={{ width: 350, p: 3 }}>

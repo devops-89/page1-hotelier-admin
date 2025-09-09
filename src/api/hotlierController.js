@@ -70,6 +70,16 @@ export const HotlierController = {
     catch(error){
       throw error;
     }
+  },
+  generateInventory:async (data)=>{
+    try{
+       let result=await securedHotlierApi.post("hotelier-room-types/generate-inventory",data);
+       return result;
+    }
+    catch(error){
+      throw error;
+    }
   }
+
   
 };
