@@ -83,7 +83,7 @@ const AddHotel = () => {
                 },
               }}
             >
-              Add Hotel Details
+              Add Hotel Details   
             </Typography>
             <Typography
               variant="body1"
