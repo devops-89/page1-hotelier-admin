@@ -1,4 +1,4 @@
-const hotlierBaseURL = "https://dev.page1travels.com/our-hotel";
+const hotlierBaseURL = "https://api.dev.page1travels.com/our-hotel";
 // /api/hotelier/login
 
 // export const APIURL ={
