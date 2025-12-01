@@ -64,16 +64,18 @@ const AddHotel = () => {
     <>
       <Grid
         sx={{
+          marginLeft:"18px",
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "space-between",
         }}
       >
         <Grid size={{ xs: 12, sm: 12, md: 10 }}>
-          <Box>
+          <Box >
             <Typography
               variant="h4"
               sx={{
+                
                 fontSize: "18px",
                 fontWeight: "600",
                 marginBottom: "5px",
@@ -88,6 +90,7 @@ const AddHotel = () => {
             <Typography
               variant="body1"
               sx={{
+                
                 fontSize: "15px",
                 fontWeight: "400",
                 marginBottom: "15px",
@@ -124,7 +127,7 @@ const AddHotel = () => {
       <Formik
         initialValues={initialValues}
         validationSchema={AddHotelValidationSchema}
-        onSubmit={(values) => {
+        onSubmit={(values,{resetForm}) => {
           console.log(values);
 
           const formData = new FormData();
@@ -164,10 +167,15 @@ const AddHotel = () => {
           HotlierController.addHotel(formData)
             .then((response) => {
               console.log(response);
+              alert("successffully added hotel");
             })
             .catch((error) => {
               console.log(error);
-            });
+              alert("failed to add hotel");
+            })
+            .finally(()=>{
+              resetForm();
+            })
         }}
       >
         {({ values, handleChange, handleBlur, setFieldValue }) => {
@@ -244,6 +252,7 @@ const AddHotel = () => {
                 >
                   <Grid
                     sx={{
+                      marginLeft:"12px",
                       backgroundColor: "var(--white-color)",
                       padding: "20px",
                       display: "flex",
@@ -367,6 +376,7 @@ const AddHotel = () => {
 
                   <Grid
                     sx={{
+                      marginLeft:"12px",
                       backgroundColor: "var(--white-color)",
                       padding: "20px",
                       display: "flex",
@@ -459,7 +469,7 @@ const AddHotel = () => {
                         onBlur={handleBlur}
                         fullWidth
                         sx={{
-                          marginTop: 2,
+                          marginTop: 1,
                           color: "var(--black-color)",
                           "& .MuiOutlinedInput-root": {
                             "&.Mui-focused fieldset": {
@@ -511,6 +521,7 @@ const AddHotel = () => {
 
                   <Grid
                     sx={{
+                      marginLeft:"12px",
                       backgroundColor: "var(--white-color)",
                       padding: "20px",
                       display: "flex",
@@ -761,13 +772,14 @@ const AddHotel = () => {
 
                   <Grid
                     sx={{
+                       marginLeft:"12px",
                       backgroundColor: "var(--white-color)",
                       padding: "20px",
                       display: "flex",
                       flexWrap: "wrap",
                       gap: "10px",
 
-                      width: "100%",
+                      width: "98.5%",
                     }}
                   >
                     <Grid size={{ sx: 12 }} sx={{ width: "100%" }}>
@@ -969,6 +981,7 @@ const AddHotel = () => {
 
                   <Grid
                     sx={{
+                       marginLeft:"12px",
                       backgroundColor: "var(--white-color)",
                       padding: "20px",
                       display: "flex",
@@ -1218,8 +1231,10 @@ const AddHotel = () => {
                 </Grid>
 
                 <Grid size={{ xs: 12, sm: 12, md: 12, lg: 3 }}>
-                  <Box
+                  <Box 
                     sx={{
+                      position: "sticky",
+                      top:"95px",
                       backgroundColor: "var(--white-color)",
                       padding: "15px",
                       display: "flex",
@@ -1311,7 +1326,8 @@ const AddHotel = () => {
                     </Grid>
 
                     <Grid sx={{ display: "flex", flexDirection: "column" }}>
-                      <Button
+                      <Button 
+            
                         size="small"
                         type="submit"
                         fullWidth

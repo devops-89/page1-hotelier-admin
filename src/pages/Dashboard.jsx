@@ -47,7 +47,7 @@ const Dashboard = () => {
 
   return (
     <>
-      <Box component="section" sx={{ py: 2 }}>
+      <Box component="section" sx={{ py: 2 , marginLeft:3 }}>
         <Grid container spacing={2}>
           {dashboardDataList.map((item, index) => (
             <Grid
@@ -117,7 +117,7 @@ const Dashboard = () => {
 
       {/* Tables  */}
 
-      <Box component="section" sx={{ py: 2 }}>
+      <Box component="section" sx={{ py: 2, marginLeft:3 }}>
         <Grid container spacing={2}>
           {tables.map((table, index) => {
             //  {console.log( dashboardTableData[table.table_body])}

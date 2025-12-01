@@ -52,7 +52,7 @@ const HotelList = ({ data, onActionClick, table_heading }) => {
 
 
   return (
-    <Box>
+    <Box marginLeft={4}>
       <Box
         sx={{
           display: "flex",
@@ -60,6 +60,7 @@ const HotelList = ({ data, onActionClick, table_heading }) => {
           alignItems: "center",
           flexWrap: "wrap",
           marginBottom: 2,
+          
         }}
       >
         <Box>
@@ -69,6 +70,7 @@ const HotelList = ({ data, onActionClick, table_heading }) => {
               fontSize: "18px",
               fontWeight: "600",
               marginBottom: "5px",
+             
               textAlign: { xs: "center", sm: "center", md: "start" },
             }}
           >
@@ -87,7 +89,7 @@ const HotelList = ({ data, onActionClick, table_heading }) => {
           </Typography>
         </Box>
 
-        <Box sx={{ display: "flex" }}>
+        <Box sx={{ display: "flex"}}>
           <FormControl size="small" sx={{ minWidth: 120 }}>
             <Select
               value={entriesPerPage}
@@ -118,7 +120,7 @@ const HotelList = ({ data, onActionClick, table_heading }) => {
 
       <TableContainer component={Paper}>
         <Table>
-          <TableHead sx={{ backgroundColor: "var(--sidebar-color)" }}>
+          <TableHead sx={{ backgroundColor: "var(--sidebar-color)" , }}>
             <TableRow>
               <TableCell sx={headStyle}>Image</TableCell>
               <TableCell sx={headStyle}>Name</TableCell>

@@ -74,10 +74,10 @@ export default function AddRoom() {
 
   return (
     <>
-      <Typography variant="h5" gutterBottom sx={{ mb: 1 }}>
+      <Typography variant="h5" gutterBottom sx={{ mb: 1, marginLeft:3 }}>
         Create Hotel Room
       </Typography>
-      <Typography variant="body1" sx={{ mb: 3 }}>
+      <Typography variant="body1" sx={{ mb: 3,marginLeft:3 }}>
         Provide the essential information to add room for the particular Hotel.
       </Typography>
       <Formik
@@ -138,6 +138,7 @@ export default function AddRoom() {
           setFieldValue,
           touched,
           errors,
+          validateForm,
         }) => {
           // main image logic start
           const { getRootProps: mainRootProps, getInputProps: mainInputProps } =
@@ -208,7 +209,7 @@ export default function AddRoom() {
               <Grid container spacing={2}>
                 {/* Left Panel */}
                 <Grid size={{ xs: 12, sm: 12, md: 12, lg: 9 }}>
-                  <Box sx={{ p: 3, bgcolor: "white" }}>
+                  <Box sx={{ p: 3, bgcolor: "white", marginLeft:3 }}>
                     {/* <Form> */}
                     <Grid container spacing={2}>
                       <Grid size={{ xs: 12, sm: 12, md: 12, lg: 4 }}>
@@ -567,7 +568,7 @@ export default function AddRoom() {
                   <Box
                     sx={{
                       position: { md: "sticky" },
-                      top: { md: 80 },
+                      top: { md: 105 },
                       border: "1px solid #e0e0e0",
                       p: 3,
                       bgcolor: "white",
@@ -604,6 +605,10 @@ export default function AddRoom() {
                           type="submit"
                           fullWidth
                           variant="contained"
+                          onClick={async () => {
+    const validationErrors = await validateForm();
+    console.log("Validation Errors:", validationErrors);
+  }}
                           sx={{
                             py: 1,
                             fontSize: "16px",
