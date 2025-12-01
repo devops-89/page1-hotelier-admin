@@ -9,91 +9,39 @@ import {
   Divider,
   Button,
 } from "@mui/material";
+import ProfilCard from "../components/ui/ProfileCard";
 
 const profile = () => {
+  // const user = {
+  //   name: "John Doe",
+  //   email: "johndoe@example.com",
+  //   phone: "+1 (555) 123-4567",
+  //   address: "123 Main Street, New York, USA",
+  //   bio: "Full Stack Developer with 5+ years of experience in building scalable web applications. Passionate about React and Node.js.",
+  //   profilePic: "https://i.pravatar.cc/300?img=12",
+  // };
+
+
   const user = {
-    name: "John Doe",
-    email: "johndoe@example.com",
-    phone: "+1 (555) 123-4567",
-    address: "123 Main Street, New York, USA",
-    bio: "Full Stack Developer with 5+ years of experience in building scalable web applications. Passionate about React and Node.js.",
-    profilePic: "https://i.pravatar.cc/300?img=12",
-  };
+  fullName: 'Aman Kumar',
+  avatar: 'https://i.pravatar.cc/300',
+  email: 'aman@example.com',
+  phoneNumber: '9876543210',
+  countryCode: '91',
+  isPhoneVerified: true,
+  isEmailVerified: false,
+  status: 'active',
+  gstNumber: '22AAAAA0000A1Z5',
+  gstCompany: 'Aman Enterprises Pvt Ltd',
+  gstAddress: '12 MG Road, Mumbai, Maharashtra',
+  gstEmail: 'gst@amanenterprises.com',
+  gstMobile: '919876543210'
+};
+
 
   return (
-    <Box sx={{ p: { xs: 2, sm: 4 }, bgcolor: "#f5f5f5", minHeight: "100vh" }}>
-      <Grid container spacing={3} justifyContent="center">
-        {/* Left Side - Profile Card */}
-        <Grid item xs={12} md={4}>
-          <Card sx={{ p: 3, textAlign: "center", borderRadius: 3 }}>
-            <Avatar
-              src={user.profilePic}
-              alt={user.name}
-              sx={{
-                width: 120,
-                height: 120,
-                mx: "auto",
-                mb: 2,
-                boxShadow: 3,
-              }}
-            />
-            <Typography variant="h6">{user.name}</Typography>
-            <Typography variant="body2" color="text.secondary">
-              {user.email}
-            </Typography>
-            <Divider sx={{ my: 2 }} />
-            <Button variant="contained" fullWidth sx={{ borderRadius: 2 }}>
-              Edit Profile
-            </Button>
-          </Card>
-        </Grid>
-
-        {/* Right Side - Details */}
-        <Grid item xs={12} md={8}>
-          <Card sx={{ p: 3, borderRadius: 3 }}>
-            <CardContent>
-              <Typography variant="h6" gutterBottom>
-                Profile Information
-              </Typography>
-
-              <Box sx={{ mb: 2 }}>
-                <Typography variant="subtitle2" color="text.secondary">
-                  Full Name
-                </Typography>
-                <Typography>{user.name}</Typography>
-              </Box>
-
-              <Box sx={{ mb: 2 }}>
-                <Typography variant="subtitle2" color="text.secondary">
-                  Email
-                </Typography>
-                <Typography>{user.email}</Typography>
-              </Box>
-
-              <Box sx={{ mb: 2 }}>
-                <Typography variant="subtitle2" color="text.secondary">
-                  Phone
-                </Typography>
-                <Typography>{user.phone}</Typography>
-              </Box>
-
-              <Box sx={{ mb: 2 }}>
-                <Typography variant="subtitle2" color="text.secondary">
-                  Address
-                </Typography>
-                <Typography>{user.address}</Typography>
-              </Box>
-
-              <Box sx={{ mb: 2 }}>
-                <Typography variant="subtitle2" color="text.secondary">
-                  Bio
-                </Typography>
-                <Typography>{user.bio}</Typography>
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
+    <Box sx={{ p: { xs: 2, sm: 4 }, bgcolor: "#f5f5f5", minHeight: "100vh" ,border:2,display:"flex",justifyContent:"center",alignItems:"center"}}>
+      <ProfilCard user={user} onEdit={(u)=>console.log('edit',u)} onCopyGST={(gst)=>console.log('copied',gst)} />
     </Box>
   );
 };

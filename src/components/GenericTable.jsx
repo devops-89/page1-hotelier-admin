@@ -49,18 +49,21 @@ const DataTable = ({ data, columns, onActionClick, table_heading }) => {
           alignItems: "center",
           flexWrap: "wrap",
           marginBottom: 2,
+          marginLeft:3,
         }}
       >
         <Box>
           <Typography
             variant="h4"
             sx={{
+              
               fontSize: "18px",
               fontWeight: "600",
               marginBottom: "5px",
               textAlign: { xs: "center", sm: "center", md: "start" },
               "@media (min-width: 831px) and (max-width: 900px)": {
                 textAlign: "start",
+                
               },
             }}
           >
@@ -69,6 +72,7 @@ const DataTable = ({ data, columns, onActionClick, table_heading }) => {
           <Typography
             variant="body1"
             sx={{
+              
               fontSize: "15px",
               fontWeight: "400",
               marginBottom: "5px",
@@ -113,13 +117,15 @@ const DataTable = ({ data, columns, onActionClick, table_heading }) => {
         </Box>
       </Box>
 
-      <TableContainer component={Paper}>
+              <Box sx={{marginLeft:3}}>
+      <TableContainer component={Paper} >
         <Table>
-          <TableHead sx={{ backgroundColor: "var(--sidebar-color)" }}>
+          <TableHead sx={{ backgroundColor: "var(--sidebar-color)"  }}>
             <TableRow>
               {columns.map((column) => (
                 <TableCell
                   sx={{
+                    
                     fontSize: "15px",
                     fontWeight: "500",
                     color: "var(--white-color)",
@@ -131,6 +137,7 @@ const DataTable = ({ data, columns, onActionClick, table_heading }) => {
               ))}
               <TableCell
                 sx={{
+                  
                   fontSize: "16px",
                   fontWeight: "500",
                   color: "var(--white-color)",
@@ -205,6 +212,7 @@ const DataTable = ({ data, columns, onActionClick, table_heading }) => {
           </TableBody>
         </Table>
       </TableContainer>
+      </Box>
 
       <Box sx={{ display: "flex", justifyContent: "flex-end", marginTop: 2 }}>
         <Pagination
